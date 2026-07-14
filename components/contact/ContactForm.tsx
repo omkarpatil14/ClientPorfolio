@@ -1,0 +1,133 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { INTEREST_OPTIONS } from "@/lib/constants";
+import { cn } from "@/lib/utils";
+
+export function ContactForm({ className }: { className?: string }) {
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setLoading(true);
+    // Simulated submission — wire to an API route or form service in production
+    await new Promise((r) => setTimeout(r, 800));
+    setLoading(false);
+    setSubmitted(true);
+  }
+
+  if (submitted) {
+    return (
+      <div
+        className={cn(
+          "rounded-xl border border-border bg-card p-8 text-center shadow-[var(--shadow-premium)] sm:p-10",
+          className
+        )}
+        role="status"
+      >
+        <p className="font-heading text-xl font-bold text-navy">Thank you</p>
+        <p className="mt-2 text-sm text-slate">
+          Your inquiry has been received. A member of our client partnerships
+          team will respond within one business day.
+        </p>
+        <Button
+          type="button"
+          variant="outline-dark"
+          className="mt-6"
+          onClick={() => setSubmitted(false)}
+        >
+          Send another message
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={onSubmit}
+      className={cn(
+        "rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-premium)] sm:p-8",
+        className
+      )}
+      noValidate
+    >
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label htmlFor="name">Full Name</Label>
+          <Input id="name" name="name" required autoComplete="name" placeholder="Jonathan Hale" />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="email">Email</Label>
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            placeholder="you@company.com"
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="phone">Phone</Label>
+          <Input
+            id="phone"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            placeholder="+1 (212) 555-0100"
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="company">Company</Label>
+          <Input
+            id="company"
+            name="company"
+            autoComplete="organization"
+            placeholder="Organization (optional)"
+          />
+        </div>
+        <div className="space-y-2 sm:col-span-2">
+          <Label htmlFor="interest">Investment Interest</Label>
+          <select
+            id="interest"
+            name="interest"
+            required
+            className="flex h-11 w-full rounded-lg border border-border bg-white px-4 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal/30 focus-visible:border-royal"
+            defaultValue=""
+          >
+            <option value="" disabled>
+              Select an interest
+            </option>
+            {INTEREST_OPTIONS.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="space-y-2 sm:col-span-2">
+          <Label htmlFor="message">Message</Label>
+          <Textarea
+            id="message"
+            name="message"
+            required
+            placeholder="Tell us about your objectives and how we can help."
+            rows={5}
+          />
+        </div>
+      </div>
+      <Button type="submit" variant="secondary" size="lg" className="mt-6 w-full sm:w-auto" disabled={loading}>
+        {loading ? "Sending…" : "Send Inquiry"}
+      </Button>
+      <p className="mt-3 text-xs text-slate-light">
+        By submitting, you agree to be contacted regarding your inquiry. We never
+        share your information with third parties.
+      </p>
+    </form>
+  );
+}
