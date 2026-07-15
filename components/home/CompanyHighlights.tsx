@@ -12,8 +12,8 @@ export function CompanyHighlights() {
         <FadeIn>
           <SectionHeading
             eyebrow="By The Numbers"
-            title="Trusted Stewardship at Scale"
-            description="Decades of institutional experience, measured in outcomes that matter to the clients who entrust us with their capital."
+            title="A Diversified Group at Scale"
+            description="Godfather Investments is part of Arsh Group—multiple verticals and operating companies delivering innovation, sustainability, and lasting value across India and Dubai."
           />
         </FadeIn>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

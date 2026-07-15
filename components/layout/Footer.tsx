@@ -3,10 +3,17 @@ import { Mail, Phone, MapPin } from "lucide-react";
 import { Logo } from "@/components/shared/Logo";
 import { Container } from "@/components/shared/Container";
 import { LinkedInIcon, XIcon } from "@/components/shared/SocialIcons";
-import { SITE, NAV_LINKS, STRATEGIES } from "@/lib/constants";
+import { SITE, NAV_LINKS, VERTICALS } from "@/lib/constants";
+
+function formatAddress() {
+  const { street, city, state, zip, country } = SITE.address;
+  const cityLine = [city, state, zip].filter(Boolean).join(", ");
+  return { street, cityLine, country };
+}
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const address = formatAddress();
 
   return (
     <footer className="border-t border-white/10 bg-dark text-white">
@@ -15,8 +22,8 @@ export function Footer() {
           <div className="sm:col-span-2 lg:col-span-1">
             <Logo light />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-light">
-              Institutional asset management rooted in research, discipline, and
-              long-term partnership.
+              Diversified enterprise across real estate, trade, hospitality, and
+              investments—rooted in innovation, sustainability, and lasting value.
             </p>
             <div className="mt-5 flex gap-3">
               <a
@@ -57,10 +64,10 @@ export function Footer() {
               ))}
               <li>
                 <Link
-                  href="/contact"
+                  href="/about#philanthropy"
                   className="text-sm text-slate-light transition-colors hover:text-white"
                 >
-                  Schedule Consultation
+                  Philanthropy
                 </Link>
               </li>
             </ul>
@@ -68,16 +75,16 @@ export function Footer() {
 
           <div>
             <h3 className="font-heading text-sm font-semibold uppercase tracking-[0.12em] text-gold">
-              Strategies
+              Verticals
             </h3>
             <ul className="mt-4 space-y-2.5">
-              {STRATEGIES.slice(0, 5).map((s) => (
-                <li key={s.slug}>
+              {VERTICALS.slice(0, 5).map((v) => (
+                <li key={v.slug}>
                   <Link
-                    href={`/strategies#${s.slug}`}
+                    href={`/verticals#${v.slug}`}
                     className="text-sm text-slate-light transition-colors hover:text-white"
                   >
-                    {s.title}
+                    {v.title}
                   </Link>
                 </li>
               ))}
@@ -92,9 +99,11 @@ export function Footer() {
               <li className="flex gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />
                 <span>
-                  {SITE.address.street}
+                  {address.street}
                   <br />
-                  {SITE.address.city}, {SITE.address.state} {SITE.address.zip}
+                  {address.cityLine}
+                  <br />
+                  {address.country}
                 </span>
               </li>
               <li>
@@ -121,7 +130,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center">
           <p className="text-xs text-slate-light">
-            © {year} {SITE.legalName}. All rights reserved.
+            © {year} {SITE.legalName}. Part of {SITE.groupName}. All rights reserved.
           </p>
           <div className="flex gap-6 text-xs text-slate-light">
             <Link href="/privacy" className="transition-colors hover:text-white">

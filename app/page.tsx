@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HomeHero } from "@/components/home/HomeHero";
+import { FundDetails } from "@/components/home/FundDetails";
 import { CompanyHighlights } from "@/components/home/CompanyHighlights";
 import { InvestmentPhilosophy } from "@/components/home/InvestmentPhilosophy";
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
@@ -10,7 +11,7 @@ import { SITE } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: {
-    absolute: `${SITE.name} | Institutional Asset Management`,
+    absolute: `${SITE.name} | ${SITE.groupName}`,
   },
   description: SITE.description,
   alternates: { canonical: "/" },
@@ -20,18 +21,19 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
+      <FundDetails className="bg-white" />
       <CompanyHighlights />
       <InvestmentPhilosophy />
       <WhyChooseUs />
       <FeaturedStrategies />
       <Testimonials />
       <CTA
-        title="Let's Build Long-Term Wealth Together"
-        description="Schedule a confidential consultation with our client partnerships team to explore how Aurelian can serve your objectives."
+        title="Let's Explore Structured Real Estate Investment"
+        description="Connect with Godfather Investments—a SEBI-registered Category II AIF managed by Godfather MultiVentures Private Limited."
         primaryLabel="Contact Us"
         primaryHref="/contact"
-        secondaryLabel="Explore Strategies"
-        secondaryHref="/strategies"
+        secondaryLabel="View Business Verticals"
+        secondaryHref="/verticals"
       />
     </>
   );

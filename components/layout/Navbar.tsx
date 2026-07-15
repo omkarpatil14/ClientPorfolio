@@ -38,7 +38,7 @@ export function Navbar() {
           : "border-b border-transparent bg-transparent"
       )}
     >
-      <Container className="flex h-16 items-center justify-between lg:h-[4.25rem]">
+      <Container className="flex h-[4.5rem] items-center justify-between lg:h-[5rem]">
         <Logo light={!solid} />
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">

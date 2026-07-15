@@ -12,24 +12,39 @@ import {
   ACHIEVEMENTS,
   TIMELINE,
   WHY_CHOOSE_US,
+  COMPANIES,
+  PHILANTHROPY,
+  AWARDS,
+  SITE,
 } from "@/lib/constants";
+import { FundDetails } from "@/components/home/FundDetails";
 import { FeatureCard } from "@/components/shared/FeatureCard";
+import { GraduationCap, HeartPulse, Leaf, Lightbulb, Award } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about Aurelian Capital—our story, mission, vision, values, leadership team, and the principles that guide our stewardship of client capital.",
+    "Learn about Godfather Investments and Arsh Group—our story, leadership, companies, philanthropy, and awards across India and Dubai.",
   alternates: { canonical: "/about" },
 };
+
+const philanthropyIcons = {
+  Education: GraduationCap,
+  Healthcare: HeartPulse,
+  Environment: Leaf,
+  Entrepreneurship: Lightbulb,
+} as const;
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About Aurelian"
-        title="Stewards of Capital Since 1996"
-        description="An independently minded asset management firm built on research integrity, partnership, and the conviction that long-term wealth is earned through discipline."
+        eyebrow={`About ${SITE.name}`}
+        title="Enterprise With Purpose Across Borders"
+        description="Godfather Investments is a SEBI-registered Category II AIF managed by Godfather MultiVentures Private Limited—part of the Arsh Group of Companies delivering innovation, sustainability, and lasting value."
       />
+
+      <FundDetails />
 
       <SectionWrapper className="bg-white">
         <Container>
@@ -38,8 +53,8 @@ export default function AboutPage() {
               <SectionHeading
                 align="left"
                 eyebrow="Our Story"
-                title="A Firm Defined by Responsibility"
-                description="Aurelian Capital was founded to serve clients who expect institutional rigor without the conflicts of a product-driven franchise. From a focused New York practice, we have grown into a multi-strategy firm while preserving the culture of careful judgment that shaped our earliest mandates."
+                title="A Group Defined by Responsibility"
+                description="Arsh Group spans real estate, trading, hospitality, waste management, consumer products, fragrances, mining, investments, and business services. From Arsh Townships in Bangalore and Ayodhya to Godfather Investment LLC in Dubai, the Group builds world-class ventures while respecting cultural legacy and environmental stewardship."
               />
             </FadeIn>
             <FadeIn delay={0.1}>
@@ -47,17 +62,17 @@ export default function AboutPage() {
                 <div className="rounded-xl border border-border bg-off-white p-6">
                   <h3 className="font-heading text-lg font-bold text-navy">Mission</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate">
-                    To compound client capital through disciplined, research-driven
-                    investing—always aligning our counsel with the long-term interests
-                    of those who entrust us with their wealth.
+                    To deliver innovation, sustainability, and lasting value through
+                    diversified businesses—earning customer trust while creating
+                    opportunities for communities and entrepreneurs.
                   </p>
                 </div>
                 <div className="rounded-xl border border-border bg-off-white p-6">
                   <h3 className="font-heading text-lg font-bold text-navy">Vision</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate">
-                    To be the defining partner for institutions and families who
-                    measure success not in quarters, but in generations—recognized
-                    for integrity, clarity, and enduring results.
+                    To be recognized globally as a multi-sector group synonymous with
+                    quality, ethical enterprise, and social responsibility—from modern
+                    cities to heritage landscapes, and from India to Dubai.
                   </p>
                 </div>
               </div>
@@ -99,9 +114,9 @@ export default function AboutPage() {
               <SectionHeading
                 align="left"
                 light
-                eyebrow="History"
+                eyebrow="Journey"
                 title="Milestones Along the Way"
-                description="Nearly three decades of deliberate growth—never at the expense of the quality of advice we provide."
+                description="From diversified foundations to global recognition—growth guided by purpose."
               />
             </FadeIn>
             <FadeIn delay={0.1}>
@@ -116,29 +131,31 @@ export default function AboutPage() {
           <FadeIn>
             <SectionHeading
               eyebrow="Leadership"
-              title="Experienced Stewards"
-              description="Senior professionals accountable for investment outcomes, risk, and the client relationships that define our firm."
+              title="Visionary Stewardship"
+              description="Guided by a belief that wealth must serve a greater purpose—uplifting people and creating lasting change."
             />
           </FadeIn>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-1 lg:max-w-2xl">
             {LEADERSHIP.map((person, i) => (
               <FadeIn key={person.name} delay={i * 0.06}>
-                <article className="h-full rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-premium)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-premium-hover)]">
+                <article className="h-full rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-premium)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-premium-hover)] sm:p-8 sm:flex sm:gap-6">
                   <div
-                    className="mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-navy font-heading text-lg font-bold text-gold"
+                    className="mb-5 flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-navy font-heading text-lg font-bold text-gold sm:mb-0"
                     aria-hidden
                   >
                     {person.initials}
                   </div>
-                  <h3 className="font-heading text-lg font-bold text-navy">
-                    {person.name}
-                  </h3>
-                  <p className="mt-0.5 text-sm font-medium text-royal">
-                    {person.role}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-slate">
-                    {person.bio}
-                  </p>
+                  <div>
+                    <h3 className="font-heading text-lg font-bold text-navy sm:text-xl">
+                      {person.name}
+                    </h3>
+                    <p className="mt-0.5 text-sm font-medium text-royal">
+                      {person.role}
+                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-slate">
+                      {person.bio}
+                    </p>
+                  </div>
                 </article>
               </FadeIn>
             ))}
@@ -150,18 +167,94 @@ export default function AboutPage() {
         <Container>
           <FadeIn>
             <SectionHeading
-              eyebrow="Achievements"
-              title="What Sets Our Practice Apart"
+              eyebrow="Our Companies"
+              title="The Arsh Group Family"
+              description="Operating companies spanning development, trade, hospitality, sustainability, consumer markets, and investment."
+            />
+          </FadeIn>
+          <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {COMPANIES.map((company, i) => (
+              <FadeIn key={company} delay={i * 0.03}>
+                <div className="rounded-xl border border-border bg-card px-5 py-4 text-sm font-medium text-navy shadow-[var(--shadow-premium)]">
+                  {company}
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </Container>
+      </SectionWrapper>
+
+      <SectionWrapper className="bg-white" id="philanthropy">
+        <Container>
+          <FadeIn>
+            <SectionHeading
+              eyebrow="Our Philanthropy"
+              title="Business Never Separate From Responsibility"
+              description="Through the Arsh Human Needs Foundation, the Group actively contributes to education, healthcare, environment, and entrepreneurship."
             />
           </FadeIn>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {PHILANTHROPY.map((item, i) => {
+              const Icon =
+                philanthropyIcons[item.title as keyof typeof philanthropyIcons] ??
+                Lightbulb;
+              return (
+                <FadeIn key={item.title} delay={i * 0.06}>
+                  <div className="h-full rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-premium)]">
+                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-navy/5 text-royal">
+                      <Icon className="h-5 w-5" aria-hidden />
+                    </div>
+                    <h3 className="font-heading text-lg font-bold text-navy">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate">
+                      {item.description}
+                    </p>
+                  </div>
+                </FadeIn>
+              );
+            })}
+          </div>
+          <FadeIn delay={0.2}>
+            <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-slate">
+              These initiatives reflect Mr. Ameenuddin&apos;s belief that wealth must
+              serve a greater purpose—uplifting people and creating lasting change.
+            </p>
+          </FadeIn>
+        </Container>
+      </SectionWrapper>
+
+      <SectionWrapper id="awards">
+        <Container>
+          <FadeIn>
+            <SectionHeading
+              eyebrow="Awards & Recognition"
+              title="Honored for Excellence"
+            />
+          </FadeIn>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2">
+            {AWARDS.map((a, i) => (
+              <FadeIn key={a.title} delay={i * 0.06}>
+                <div className="flex gap-4 rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-premium)]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-navy/5 text-royal">
+                    <Award className="h-5 w-5" aria-hidden />
+                  </div>
+                  <div>
+                    <p className="font-heading text-base font-bold text-navy">
+                      {a.title}
+                    </p>
+                    <p className="mt-2 text-sm text-slate">{a.detail}</p>
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {ACHIEVEMENTS.map((a, i) => (
-              <FadeIn key={a.label} delay={i * 0.06}>
-                <div className="rounded-xl border border-border bg-card p-6 text-center shadow-[var(--shadow-premium)]">
-                  <p className="font-heading text-base font-bold text-navy">
-                    {a.label}
-                  </p>
-                  <p className="mt-2 text-sm text-slate">{a.detail}</p>
+              <FadeIn key={a.label} delay={0.15 + i * 0.04}>
+                <div className="rounded-xl border border-border bg-off-white p-5 text-center">
+                  <p className="font-heading text-sm font-bold text-navy">{a.label}</p>
+                  <p className="mt-2 text-xs text-slate">{a.detail}</p>
                 </div>
               </FadeIn>
             ))}
@@ -174,8 +267,8 @@ export default function AboutPage() {
           <FadeIn>
             <SectionHeading
               eyebrow="Trust"
-              title="Why Clients Choose Aurelian"
-              description="Core reasons institutions and families partner with us for the long run."
+              title={`Why Partners Choose ${SITE.groupName}`}
+              description="Core reasons clients and communities engage with our companies for the long run."
             />
           </FadeIn>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -190,7 +283,7 @@ export default function AboutPage() {
 
       <CTA
         title="Begin a Conversation With Our Team"
-        description="We welcome thoughtful inquiries from institutions, family offices, and individuals seeking a true investment partner."
+        description="We welcome inquiries from partners, investors, clients, and organizations seeking to collaborate with Godfather Investments and Arsh Group."
         primaryLabel="Contact Us"
         primaryHref="/contact"
       />

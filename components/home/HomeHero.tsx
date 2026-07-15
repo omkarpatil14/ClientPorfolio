@@ -9,7 +9,6 @@ export function HomeHero() {
     <section className="relative min-h-[90vh] overflow-hidden hero-gradient pt-28 sm:min-h-screen sm:pt-32">
       <div className="pointer-events-none absolute inset-0 geometric-pattern" aria-hidden />
 
-      {/* Abstract geometric accents */}
       <div
         className="pointer-events-none absolute -right-16 top-24 h-[420px] w-[420px] rotate-12 border border-white/[0.06]"
         aria-hidden
@@ -30,7 +29,7 @@ export function HomeHero() {
       <Container className="relative flex min-h-[calc(90vh-7rem)] flex-col justify-center pb-28 sm:min-h-[calc(100vh-8rem)]">
         <FadeIn>
           <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-gold">
-            Institutional Asset Management
+            SEBI Category II AIF · {SITE.groupName}
           </p>
         </FadeIn>
         <FadeIn delay={0.08}>
@@ -40,15 +39,16 @@ export function HomeHero() {
         </FadeIn>
         <FadeIn delay={0.16}>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-light sm:text-lg">
-            We partner with discerning investors to compound capital through
-            rigorous research, thoughtful risk management, and unwavering
-            long-term discipline.
+            A Category II Alternative Investment Fund registered under SEBI,
+            investing in structured real estate opportunities with reputed
+            developers—strong demand fundamentals, regulatory visibility, and
+            clearly defined exit strategies.
           </p>
         </FadeIn>
         <FadeIn delay={0.24}>
           <div className="mt-9 flex flex-wrap gap-4">
             <Button asChild variant="gold" size="lg">
-              <Link href="/strategies">Explore Strategies</Link>
+              <Link href="/verticals">Explore Verticals</Link>
             </Button>
             <Button asChild variant="outline" size="lg">
               <Link href="/contact">Contact Us</Link>

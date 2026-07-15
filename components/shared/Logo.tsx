@@ -1,9 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { SITE } from "@/lib/constants";
 
 interface LogoProps {
   className?: string;
+  /** When true (e.g. over dark hero), logo sits on a light pad for contrast. */
   light?: boolean;
 }
 
@@ -11,43 +13,20 @@ export function Logo({ className, light = false }: LogoProps) {
   return (
     <Link
       href="/"
-      className={cn("group flex items-center gap-2.5", className)}
+      className={cn("group inline-flex shrink-0 items-center", className)}
       aria-label={`${SITE.name} home`}
     >
-      <span
+      <Image
+        src="/logo.png"
+        alt={`${SITE.name} logo`}
+        width={180}
+        height={180}
+        priority
         className={cn(
-          "relative flex h-9 w-9 items-center justify-center rounded-md",
-          light ? "bg-gold/15" : "bg-navy"
+          "h-12 w-auto object-contain transition-opacity group-hover:opacity-90 sm:h-14",
+          light && "rounded-lg bg-white/95 px-2 py-1 shadow-sm"
         )}
-        aria-hidden
-      >
-        <span
-          className={cn(
-            "font-heading text-sm font-bold tracking-tight",
-            light ? "text-gold" : "text-gold"
-          )}
-        >
-          A
-        </span>
-      </span>
-      <span className="flex flex-col leading-none">
-        <span
-          className={cn(
-            "font-heading text-[0.95rem] font-bold tracking-tight transition-colors",
-            light ? "text-white" : "text-navy group-hover:text-royal"
-          )}
-        >
-          {SITE.name}
-        </span>
-        <span
-          className={cn(
-            "mt-0.5 text-[0.65rem] font-medium uppercase tracking-[0.18em]",
-            light ? "text-slate-light" : "text-slate"
-          )}
-        >
-          Asset Management
-        </span>
-      </span>
+      />
     </Link>
   );
 }

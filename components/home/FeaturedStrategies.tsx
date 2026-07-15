@@ -5,32 +5,32 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { StrategyCard } from "@/components/shared/StrategyCard";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { Button } from "@/components/ui/button";
-import { STRATEGIES } from "@/lib/constants";
+import { VERTICALS } from "@/lib/constants";
 
 export function FeaturedStrategies() {
-  const featured = STRATEGIES.slice(0, 3);
+  const featured = VERTICALS.slice(0, 3);
 
   return (
-    <SectionWrapper id="strategies">
+    <SectionWrapper id="verticals">
       <Container>
         <FadeIn>
           <SectionHeading
-            eyebrow="Strategies"
-            title="Featured Investment Mandates"
-            description="A curated selection of strategies designed for diverse objectives—from long-term growth to income and tax-aware outcomes."
+            eyebrow="Business Verticals"
+            title="Featured Sectors"
+            description="A selection of the Group’s core verticals—from real estate development and Dubai brokerage to environmental waste solutions."
           />
         </FadeIn>
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {featured.map((strategy, i) => (
-            <FadeIn key={strategy.slug} delay={i * 0.08}>
-              <StrategyCard {...strategy} />
+          {featured.map((vertical, i) => (
+            <FadeIn key={vertical.slug} delay={i * 0.08}>
+              <StrategyCard {...vertical} />
             </FadeIn>
           ))}
         </div>
         <FadeIn delay={0.2}>
           <div className="mt-10 text-center">
             <Button asChild variant="outline-dark" size="lg">
-              <Link href="/strategies">View All Strategies</Link>
+              <Link href="/verticals">View All Verticals</Link>
             </Button>
           </div>
         </FadeIn>

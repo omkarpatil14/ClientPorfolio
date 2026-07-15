@@ -13,17 +13,21 @@ import { LinkedInIcon, XIcon } from "@/components/shared/SocialIcons";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Aurelian Capital to schedule a consultation. Reach our New York office by phone, email, or our secure inquiry form.",
+    "Contact Godfather Investments. Reach our registered office in Bengaluru by phone, email, or our inquiry form.",
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
+  const cityLine = [SITE.address.city, SITE.address.state, SITE.address.zip]
+    .filter(Boolean)
+    .join(", ");
+
   return (
     <>
       <PageHero
         eyebrow="Contact"
         title="Let's Start a Meaningful Conversation"
-        description="Whether you represent an institution, family office, or personal portfolio, we welcome the opportunity to understand your objectives."
+        description="Whether you are exploring real estate, investments, trade partnerships, or another vertical, we welcome the opportunity to understand your objectives."
       />
 
       <SectionWrapper className="bg-white">
@@ -35,8 +39,8 @@ export default function ContactPage() {
                   Send an Inquiry
                 </h2>
                 <p className="mt-2 text-sm text-slate sm:text-base">
-                  Complete the form and a member of our client partnerships team
-                  will respond within one business day.
+                  Complete the form and a member of our team will respond within
+                  one business day.
                 </p>
               </FadeIn>
               <FadeIn delay={0.08} className="mt-8">
@@ -56,7 +60,7 @@ export default function ContactPage() {
                       <span>
                         {SITE.address.street}
                         <br />
-                        {SITE.address.city}, {SITE.address.state} {SITE.address.zip}
+                        {cityLine}
                         <br />
                         {SITE.address.country}
                       </span>
@@ -128,15 +132,15 @@ export default function ContactPage() {
                 <div
                   className="mt-6 flex aspect-[4/3] items-center justify-center rounded-xl border border-border bg-navy/5"
                   role="img"
-                  aria-label="Map placeholder for Aurelian Capital New York office at 450 Park Avenue"
+                  aria-label={`Map placeholder for ${SITE.name} registered office in Bengaluru`}
                 >
                   <div className="px-6 text-center">
                     <MapPin className="mx-auto h-8 w-8 text-royal/40" aria-hidden />
                     <p className="mt-3 font-heading text-sm font-semibold text-navy">
-                      New York Headquarters
+                      Registered Office
                     </p>
                     <p className="mt-1 text-xs text-slate">
-                      Google Maps integration placeholder
+                      Jayamahal Extension, Bengaluru, Karnataka 560006
                     </p>
                   </div>
                 </div>

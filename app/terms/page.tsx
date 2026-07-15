@@ -16,7 +16,7 @@ export default function TermsPage() {
       <PageHero
         eyebrow="Legal"
         title="Terms of Use"
-        description="Please review these terms governing use of the Aurelian Capital website."
+        description={`Please review these terms governing use of the ${SITE.name} website.`}
       />
       <SectionWrapper className="bg-white">
         <Container>
@@ -29,10 +29,10 @@ export default function TermsPage() {
               Informational Purpose Only
             </h2>
             <p>
-              Content on this website is for general informational purposes and
-              does not constitute investment advice, an offer to sell, or a
-              solicitation to buy any security or advisory service. Past
-              performance is not indicative of future results.
+              Content on this website is for general informational purposes about
+              {` ${SITE.name}`} and {SITE.groupName} companies. It does not
+              constitute investment, legal, or professional advice, nor an offer
+              to sell or solicit any security or service.
             </p>
             <h2 className="font-heading text-xl font-bold text-navy">
               No Warranty

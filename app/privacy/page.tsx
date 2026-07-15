@@ -16,13 +16,13 @@ export default function PrivacyPage() {
       <PageHero
         eyebrow="Legal"
         title="Privacy Policy"
-        description="How we collect, use, and protect information shared with Aurelian Capital."
+        description={`How we collect, use, and protect information shared with ${SITE.name}.`}
       />
       <SectionWrapper className="bg-white">
         <Container>
           <article className="prose prose-slate mx-auto max-w-3xl space-y-6 text-sm leading-relaxed text-slate">
             <p>
-              {SITE.legalName} (“Aurelian,” “we,” or “us”) respects your privacy.
+              {SITE.legalName} (“{SITE.name},” “we,” or “us”) respects your privacy.
               This policy describes how we handle personal information collected
               through our website and client engagement processes.
             </p>

@@ -59,7 +59,7 @@ export function ContactForm({ className }: { className?: string }) {
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="name">Full Name</Label>
-          <Input id="name" name="name" required autoComplete="name" placeholder="Jonathan Hale" />
+          <Input id="name" name="name" required autoComplete="name" placeholder="Your full name" />
         </div>
         <div className="space-y-2">
           <Label htmlFor="email">Email</Label>
@@ -79,7 +79,7 @@ export function ContactForm({ className }: { className?: string }) {
             name="phone"
             type="tel"
             autoComplete="tel"
-            placeholder="+1 (212) 555-0100"
+            placeholder="+91 80 0000 0000"
           />
         </div>
         <div className="space-y-2">
@@ -92,7 +92,7 @@ export function ContactForm({ className }: { className?: string }) {
           />
         </div>
         <div className="space-y-2 sm:col-span-2">
-          <Label htmlFor="interest">Investment Interest</Label>
+          <Label htmlFor="interest">Business Interest</Label>
           <select
             id="interest"
             name="interest"
