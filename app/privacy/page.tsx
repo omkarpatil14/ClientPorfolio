@@ -3,12 +3,13 @@ import { PageHero } from "@/components/shared/PageHero";
 import { Container } from "@/components/shared/Container";
 import { SectionWrapper } from "@/components/shared/SectionWrapper";
 import { SITE } from "@/lib/constants";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
-  description: `Privacy Policy for ${SITE.name}.`,
-  robots: { index: true, follow: true },
-};
+  description: `Privacy Policy for ${SITE.name}. How ${SITE.legalName} collects, uses, and protects personal information.`,
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

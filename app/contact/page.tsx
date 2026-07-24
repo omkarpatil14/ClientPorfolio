@@ -7,15 +7,28 @@ import { FAQ } from "@/components/shared/FAQ";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { OfficeMap } from "@/components/contact/OfficeMap";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE, CONTACT_FAQS } from "@/lib/constants";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import {
+  breadcrumbJsonLd,
+  buildPageMetadata,
+  faqJsonLd,
+  localBusinessJsonLd,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Contact",
   description:
-    "Contact Godfather Investments. Reach our registered office in Bengaluru by phone, email, or our inquiry form.",
-  alternates: { canonical: "/contact" },
-};
+    "Contact Godfather Investments in Bengaluru. Call +91 91455 55554, email us, or send an inquiry about our SEBI Category II AIF and Arsh Group verticals.",
+  path: "/contact",
+  keywords: [
+    "Godfather Investments contact",
+    "SEBI AIF Bengaluru",
+    "Arsh Group Jayamahal",
+    "Godfather MultiVentures phone",
+  ],
+});
 
 export default function ContactPage() {
   const cityLine = [SITE.address.city, SITE.address.state, SITE.address.zip]
@@ -24,6 +37,16 @@ export default function ContactPage() {
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Contact", path: "/contact" },
+          ]),
+          localBusinessJsonLd(),
+          faqJsonLd(CONTACT_FAQS),
+        ]}
+      />
       <PageHero
         eyebrow="Contact"
         title="Let's Start a Meaningful Conversation"

@@ -19,14 +19,23 @@ import {
 } from "@/lib/constants";
 import { FundDetails } from "@/components/home/FundDetails";
 import { FeatureCard } from "@/components/shared/FeatureCard";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { GraduationCap, HeartPulse, Leaf, Lightbulb, Award } from "lucide-react";
+import { breadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About Us",
   description:
-    "Learn about Godfather Investments and Arsh Group—our story, leadership, companies, philanthropy, and awards across India and Dubai.",
-  alternates: { canonical: "/about" },
-};
+    "Learn about Godfather Investments and Arsh Group—our story, leadership under Mr. Mohammed Ameenuddin, group companies, philanthropy, and awards across India and Dubai.",
+  path: "/about",
+  keywords: [
+    "Godfather Investments about",
+    "Arsh Group",
+    "Mohammed Ameenuddin",
+    "Godfather MultiVentures",
+    "SEBI AIF Bengaluru",
+  ],
+});
 
 const philanthropyIcons = {
   Education: GraduationCap,
@@ -38,6 +47,12 @@ const philanthropyIcons = {
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ])}
+      />
       <PageHero
         eyebrow={`About ${SITE.name}`}
         title="Enterprise With Purpose Across Borders"

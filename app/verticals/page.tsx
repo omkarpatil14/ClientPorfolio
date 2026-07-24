@@ -7,6 +7,7 @@ import { StrategyCard } from "@/components/shared/StrategyCard";
 import { FAQ } from "@/components/shared/FAQ";
 import { CTA } from "@/components/shared/CTA";
 import { FadeIn } from "@/components/shared/FadeIn";
+import { JsonLd } from "@/components/seo/JsonLd";
 import {
   VERTICALS,
   RESEARCH_PROCESS,
@@ -16,17 +17,34 @@ import {
   SITE,
 } from "@/lib/constants";
 import { Building2, Leaf, Globe2 } from "lucide-react";
+import { breadcrumbJsonLd, buildPageMetadata, faqJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Business Verticals",
   description:
     "Explore Arsh Group and Godfather Investments business verticals—real estate, trading, hospitality, waste management, consumer products, fragrances, mining, investments, and more.",
-  alternates: { canonical: "/verticals" },
-};
+  path: "/verticals",
+  keywords: [
+    "Arsh Group verticals",
+    "real estate investment India",
+    "Godfather Investments AIF",
+    "hospitality Bengaluru",
+    "trading Dubai",
+  ],
+});
 
 export default function VerticalsPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Business Verticals", path: "/verticals" },
+          ]),
+          faqJsonLd(STRATEGY_FAQS),
+        ]}
+      />
       <PageHero
         eyebrow="Our Business Verticals"
         title="Diversified Enterprise Across Global Sectors"

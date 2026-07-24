@@ -3,12 +3,13 @@ import { PageHero } from "@/components/shared/PageHero";
 import { Container } from "@/components/shared/Container";
 import { SectionWrapper } from "@/components/shared/SectionWrapper";
 import { SITE } from "@/lib/constants";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Use",
-  description: `Terms of Use for ${SITE.name}.`,
-  robots: { index: true, follow: true },
-};
+  description: `Terms of Use for the ${SITE.name} website operated by ${SITE.legalName}.`,
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
