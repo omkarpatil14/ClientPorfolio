@@ -2,13 +2,13 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-interface StrategyCardProps {
+interface VerticalCardProps {
   title: string;
   shortDescription: string;
-  riskLevel: string;
-  idealInvestor: string;
-  horizon: string;
-  objective: string;
+  presence: string;
+  entity: string;
+  focus: string;
+  highlight: string;
   slug: string;
   featured?: boolean;
   className?: string;
@@ -17,23 +17,23 @@ interface StrategyCardProps {
 export function StrategyCard({
   title,
   shortDescription,
-  riskLevel,
-  idealInvestor,
-  horizon,
-  objective,
+  presence,
+  entity,
+  focus,
+  highlight,
   slug,
   featured = false,
   className,
-}: StrategyCardProps) {
+}: VerticalCardProps) {
   return (
     <Link
-      href={`/strategies#${slug}`}
+      href={`/verticals#${slug}`}
       className={cn(
         "group flex h-full flex-col rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-premium)] transition-all duration-300 hover:-translate-y-1 hover:border-navy/15 hover:shadow-[var(--shadow-premium-hover)] sm:p-7",
         featured && "lg:p-8",
         className
       )}
-      aria-label={`View ${title} strategy`}
+      aria-label={`View ${title} business vertical`}
     >
       <div className="mb-4 flex items-start justify-between gap-3">
         <h3 className="font-heading text-xl font-bold text-navy transition-colors group-hover:text-royal">
@@ -48,24 +48,20 @@ export function StrategyCard({
       </p>
       <dl className="space-y-2.5 border-t border-border pt-5 text-sm">
         <div className="flex justify-between gap-4">
-          <dt className="text-slate-light">Risk Level</dt>
-          <dd className="text-right font-medium text-navy">{riskLevel}</dd>
+          <dt className="text-slate-light">Presence</dt>
+          <dd className="max-w-[60%] text-right font-medium text-navy">{presence}</dd>
         </div>
         <div className="flex justify-between gap-4">
-          <dt className="text-slate-light">Horizon</dt>
-          <dd className="text-right font-medium text-navy">{horizon}</dd>
+          <dt className="text-slate-light">Focus</dt>
+          <dd className="max-w-[60%] text-right font-medium text-navy">{focus}</dd>
         </div>
         <div className="flex justify-between gap-4">
-          <dt className="text-slate-light">Ideal Investor</dt>
-          <dd className="max-w-[60%] text-right font-medium text-navy">
-            {idealInvestor}
-          </dd>
+          <dt className="text-slate-light">Entity</dt>
+          <dd className="max-w-[60%] text-right font-medium text-navy">{entity}</dd>
         </div>
         <div className="flex justify-between gap-4">
-          <dt className="text-slate-light">Objective</dt>
-          <dd className="max-w-[60%] text-right font-medium text-navy">
-            {objective}
-          </dd>
+          <dt className="text-slate-light">Highlight</dt>
+          <dd className="max-w-[60%] text-right font-medium text-navy">{highlight}</dd>
         </div>
       </dl>
     </Link>

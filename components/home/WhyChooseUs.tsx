@@ -3,7 +3,7 @@ import { SectionWrapper } from "@/components/shared/SectionWrapper";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { FeatureCard } from "@/components/shared/FeatureCard";
 import { FadeIn } from "@/components/shared/FadeIn";
-import { WHY_CHOOSE_US } from "@/lib/constants";
+import { WHY_CHOOSE_US, SITE } from "@/lib/constants";
 
 export function WhyChooseUs() {
   return (
@@ -11,9 +11,9 @@ export function WhyChooseUs() {
       <Container>
         <FadeIn>
           <SectionHeading
-            eyebrow="Why Aurelian"
-            title="Built for Serious Capital"
-            description="The attributes that distinguish institutional stewardship from ordinary asset management."
+            eyebrow={`Why ${SITE.name}`}
+            title="Built for Trusted Enterprise"
+            description="What distinguishes Arsh Group and Godfather Investments as partners across sectors and borders."
           />
         </FadeIn>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

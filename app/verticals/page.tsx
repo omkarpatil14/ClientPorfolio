@@ -4,33 +4,33 @@ import { Container } from "@/components/shared/Container";
 import { SectionWrapper } from "@/components/shared/SectionWrapper";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { StrategyCard } from "@/components/shared/StrategyCard";
-import { Timeline } from "@/components/shared/Timeline";
 import { FAQ } from "@/components/shared/FAQ";
 import { CTA } from "@/components/shared/CTA";
 import { FadeIn } from "@/components/shared/FadeIn";
 import {
-  STRATEGIES,
+  VERTICALS,
   RESEARCH_PROCESS,
-  TIMELINE,
   STRATEGY_FAQS,
   PHILOSOPHY,
+  COMPANIES,
+  SITE,
 } from "@/lib/constants";
-import { Shield, Scale, LineChart } from "lucide-react";
+import { Building2, Leaf, Globe2 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Investment Strategies",
+  title: "Business Verticals",
   description:
-    "Explore Aurelian Capital's investment strategies—equity growth, balanced portfolios, income, value, global diversification, and tax-efficient investing.",
-  alternates: { canonical: "/strategies" },
+    "Explore Arsh Group and Godfather Investments business verticals—real estate, trading, hospitality, waste management, consumer products, fragrances, mining, investments, and more.",
+  alternates: { canonical: "/verticals" },
 };
 
-export default function StrategiesPage() {
+export default function VerticalsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Strategies"
-        title="Investment Strategies Built for Enduring Outcomes"
-        description="Each mandate is constructed with clear objectives, defined risk parameters, and a research process designed to compound capital responsibly over time."
+        eyebrow="Our Business Verticals"
+        title="Diversified Enterprise Across Global Sectors"
+        description={`${SITE.groupName} spans real estate, trading, hospitality, waste management, consumer products, fragrances, mining, investments, and business services—delivering innovation, sustainability, and lasting value globally.`}
       />
 
       <SectionWrapper className="bg-white">
@@ -40,8 +40,8 @@ export default function StrategiesPage() {
               <SectionHeading
                 align="left"
                 eyebrow="Philosophy"
-                title="Capital Allocation With Conviction and Care"
-                description="We do not chase themes. We invest where research reveals durable opportunity, downside is understood, and time is an ally—not a constraint we fight against."
+                title="Innovation, Sustainability & Lasting Value"
+                description="Across every vertical, we balance commercial excellence with ethical practice—building brands synonymous with trust and progress in India and Dubai."
               />
             </FadeIn>
             <FadeIn delay={0.1}>
@@ -63,21 +63,51 @@ export default function StrategiesPage() {
         </Container>
       </SectionWrapper>
 
-      <SectionWrapper id="strategy-grid">
+      <SectionWrapper id="verticals-grid">
         <Container>
           <FadeIn>
             <SectionHeading
-              eyebrow="Mandates"
-              title="Our Strategy Suite"
-              description="Select a strategy to understand risk profile, investor fit, horizon, and investment objective."
+              eyebrow="Sectors"
+              title="Our Business Verticals"
+              description="Explore each vertical to understand presence, operating entities, and what sets the division apart."
             />
           </FadeIn>
           <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {STRATEGIES.map((strategy, i) => (
-              <FadeIn key={strategy.slug} delay={i * 0.05}>
-                <div id={strategy.slug} className="scroll-mt-28">
-                  <StrategyCard {...strategy} featured />
-                </div>
+            {VERTICALS.map((vertical, i) => (
+              <FadeIn key={vertical.slug} delay={i * 0.05}>
+                <StrategyCard {...vertical} featured />
+              </FadeIn>
+            ))}
+          </div>
+        </Container>
+      </SectionWrapper>
+
+      <SectionWrapper className="bg-white" id="vertical-details">
+        <Container>
+          <FadeIn>
+            <SectionHeading
+              eyebrow="In Depth"
+              title="Vertical Overviews"
+              description="Detailed profiles of each business vertical across the Arsh Group portfolio."
+            />
+          </FadeIn>
+          <div className="mt-12 space-y-8">
+            {VERTICALS.map((vertical, i) => (
+              <FadeIn key={vertical.slug} delay={i * 0.04}>
+                <article
+                  id={vertical.slug}
+                  className="scroll-mt-28 rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-premium)] sm:p-8"
+                >
+                  <h3 className="font-heading text-xl font-bold text-navy sm:text-2xl">
+                    {vertical.title}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-royal">
+                    {vertical.entity} · {vertical.presence}
+                  </p>
+                  <p className="mt-4 text-sm leading-relaxed text-slate sm:text-base">
+                    {vertical.description}
+                  </p>
+                </article>
               </FadeIn>
             ))}
           </div>
@@ -89,8 +119,8 @@ export default function StrategiesPage() {
           <FadeIn>
             <SectionHeading
               eyebrow="Process"
-              title="Research Process"
-              description="A systematic approach from idea generation through ongoing oversight."
+              title="Investment Process"
+              description="A disciplined approach from opportunity screening through exit execution."
             />
           </FadeIn>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
@@ -120,26 +150,26 @@ export default function StrategiesPage() {
               <SectionHeading
                 align="left"
                 light
-                eyebrow="Risk Management"
-                title="Protecting Capital Is Non-Negotiable"
-                description="Every strategy operates within defined risk budgets. We stress-test portfolios, monitor liquidity, and maintain independent oversight so drawdowns are understood—not surprising."
+                eyebrow="Commitment"
+                title="Principles Across Every Vertical"
+                description="Whether developing townships, advising investors in Dubai, or transforming waste into resources, three ideas unify the Group."
               />
               <div className="mt-8 space-y-4">
                 {[
                   {
-                    icon: Shield,
-                    title: "Risk Budgets",
-                    text: "Explicit limits on concentration, factor exposure, and drawdown tolerance.",
+                    icon: Building2,
+                    title: "Quality Delivery",
+                    text: "Benchmark-setting projects and services across real estate, hospitality, trade, and consumer markets.",
                   },
                   {
-                    icon: Scale,
-                    title: "Independent Oversight",
-                    text: "Risk and compliance function separate from portfolio management.",
+                    icon: Leaf,
+                    title: "Eco-Conscious Practice",
+                    text: "Green building, responsible mining, recycling, and sustainable hospitality operations.",
                   },
                   {
-                    icon: LineChart,
-                    title: "Continuous Monitoring",
-                    text: "Real-time and periodic reviews ensure portfolios remain aligned to mandate.",
+                    icon: Globe2,
+                    title: "India & Dubai Reach",
+                    text: "Local depth with international trade, investment, and brokerage partnerships worldwide.",
                   },
                 ].map((item) => (
                   <div key={item.title} className="flex gap-4">
@@ -159,11 +189,18 @@ export default function StrategiesPage() {
             <FadeIn delay={0.1}>
               <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
                 <h3 className="font-heading text-lg font-bold text-white">
-                  Firm Timeline
+                  Our Companies
                 </h3>
-                <div className="mt-6">
-                  <Timeline items={TIMELINE} light />
-                </div>
+                <ul className="mt-6 space-y-3">
+                  {COMPANIES.map((company) => (
+                    <li
+                      key={company}
+                      className="border-b border-white/10 pb-3 text-sm text-slate-light last:border-0 last:pb-0"
+                    >
+                      {company}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </FadeIn>
           </div>
@@ -177,7 +214,7 @@ export default function StrategiesPage() {
               <SectionHeading
                 eyebrow="FAQ"
                 title="Common Questions"
-                description="Straightforward answers about our strategies and engagement process."
+                description="Straightforward answers about our verticals and how to engage with the Group."
               />
             </FadeIn>
             <FadeIn delay={0.08}>
@@ -190,9 +227,9 @@ export default function StrategiesPage() {
       </SectionWrapper>
 
       <CTA
-        title="Ready to Align Capital With Purpose?"
-        description="Discuss which strategies best fit your objectives with our investment team."
-        primaryLabel="Schedule Consultation"
+        title="Explore a Partnership With Us"
+        description="Connect with our team to discuss real estate, investments, trade, hospitality, or any of our business verticals."
+        primaryLabel="Contact Us"
         primaryHref="/contact"
       />
     </>

@@ -12,7 +12,7 @@ export function InvestmentPhilosophy() {
           <SectionHeading
             eyebrow="Our Philosophy"
             title="Investment Principles That Endure"
-            description="Three convictions guide every portfolio we construct—clarity of purpose, respect for risk, and relentless research."
+            description="Three convictions guide our fund—structured real estate focus, regulatory clarity, and long-term value for investors."
           />
         </FadeIn>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
