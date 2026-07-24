@@ -7,8 +7,8 @@ export const SITE = {
     "Godfather Investments is a SEBI-registered Category II Alternative Investment Fund, managed by Godfather MultiVentures Private Limited—investing in structured real estate opportunities with reputed developers across India, as part of the Arsh Group of Companies.",
   url: "https://www.godfatherinvestments.com",
   email: "info@godfatherinvestments.com",
-  phone: "+91 80 0000 0000",
-  phoneHref: "tel:+918000000000",
+  phone: "+91 91455 55554",
+  phoneHref: "tel:+919145555554",
   address: {
     street: "48, Arsh Group of Companies, 5th Main Road, Jayamahal Extension",
     city: "Bengaluru",
@@ -20,10 +20,6 @@ export const SITE = {
     { day: "Monday – Friday", time: "9:00 AM – 6:00 PM IST" },
     { day: "Saturday – Sunday", time: "By appointment" },
   ],
-  social: {
-    linkedin: "https://www.linkedin.com/company/godfather-investments",
-    twitter: "https://twitter.com/godfatherinvest",
-  },
 } as const;
 
 export const FUND = {

@@ -107,7 +107,7 @@ export function ContactForm({ className }: { className?: string }) {
             name="phone"
             type="tel"
             autoComplete="tel"
-            placeholder="+91 80 0000 0000"
+            placeholder="+91 91455 55554"
           />
         </div>
         <div className="space-y-2">

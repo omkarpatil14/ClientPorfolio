@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { Logo } from "@/components/shared/Logo";
 import { Container } from "@/components/shared/Container";
-import { LinkedInIcon, XIcon } from "@/components/shared/SocialIcons";
 import { SITE, NAV_LINKS, VERTICALS } from "@/lib/constants";
 
 function formatAddress() {
@@ -25,26 +24,6 @@ export function Footer() {
               Diversified enterprise across real estate, trade, hospitality, and
               investments—rooted in innovation, sustainability, and lasting value.
             </p>
-            <div className="mt-5 flex gap-3">
-              <a
-                href={SITE.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-slate-light transition-colors hover:border-gold/40 hover:text-gold"
-                aria-label="LinkedIn"
-              >
-                <LinkedInIcon />
-              </a>
-              <a
-                href={SITE.social.twitter}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-slate-light transition-colors hover:border-gold/40 hover:text-gold"
-                aria-label="X (Twitter)"
-              >
-                <XIcon />
-              </a>
-            </div>
           </div>
 
           <div>

@@ -6,9 +6,9 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { FAQ } from "@/components/shared/FAQ";
 import { FadeIn } from "@/components/shared/FadeIn";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { OfficeMap } from "@/components/contact/OfficeMap";
 import { SITE, CONTACT_FAQS } from "@/lib/constants";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
-import { LinkedInIcon, XIcon } from "@/components/shared/SocialIcons";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -99,51 +99,11 @@ export default function ContactPage() {
                       ))}
                     </ul>
                   </div>
-
-                  <div className="mt-6 border-t border-border pt-6">
-                    <h3 className="font-heading text-sm font-semibold text-navy">
-                      Connect
-                    </h3>
-                    <div className="mt-3 flex gap-3">
-                      <a
-                        href={SITE.social.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-slate transition-colors hover:border-royal/30 hover:text-royal"
-                        aria-label="LinkedIn"
-                      >
-                        <LinkedInIcon />
-                      </a>
-                      <a
-                        href={SITE.social.twitter}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-slate transition-colors hover:border-royal/30 hover:text-royal"
-                        aria-label="X (Twitter)"
-                      >
-                        <XIcon />
-                      </a>
-                    </div>
-                  </div>
                 </div>
               </FadeIn>
 
               <FadeIn delay={0.18}>
-                <div
-                  className="mt-6 flex aspect-[4/3] items-center justify-center rounded-xl border border-border bg-navy/5"
-                  role="img"
-                  aria-label={`Map placeholder for ${SITE.name} registered office in Bengaluru`}
-                >
-                  <div className="px-6 text-center">
-                    <MapPin className="mx-auto h-8 w-8 text-royal/40" aria-hidden />
-                    <p className="mt-3 font-heading text-sm font-semibold text-navy">
-                      Registered Office
-                    </p>
-                    <p className="mt-1 text-xs text-slate">
-                      Jayamahal Extension, Bengaluru, Karnataka 560006
-                    </p>
-                  </div>
-                </div>
+                <OfficeMap />
               </FadeIn>
             </aside>
           </div>
